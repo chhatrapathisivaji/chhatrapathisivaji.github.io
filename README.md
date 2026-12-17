@@ -1,51 +1,19 @@
-# Chhatrapathi Sivaji Lakkimsetty | AI/ML Portfolio
+# Chhatrapathi Sivaji Lakkimsetty
 
-Live at: https://chhatrapathisivaji.github.io/
+Personal portfolio for applied AI, agent evaluation, forecasting and software engineering. The site runs on static GitHub Pages with no build step. Open index.html to preview.
 
-## About
+## Updating content
 
-Personal portfolio of Chhatrapathi Sivaji Lakkimsetty, focused on Machine Learning Engineer and Applied AI Engineer roles. The site highlights LLM evaluation, multimodal ML, distributed data pipelines, graduate AI/ML projects at NYU, full-stack delivery, and measurable production outcomes.
+- index.html contains the homepage, impact summary, current role, contact form and social links.
+- script.js defines the experience timeline, expertise groups, project rendering and navigation.
+- projects.js holds case studies, skill categories, featured order, public links and card summaries. Keep existing slugs for incoming links. Add each new slug to catalog and place a matching 760 x 390 WebP cover in assets/art.
+- playground.js contains local simulations with synthetic inputs, Web Audio synthesis and an illustrative demand forecast. These demos make no inference calls and contain no proprietary data.
+- field.js renders the hero and handles animation, pause and reduced motion.
+- styles.css includes responsive layouts and light and dark color tokens.
+- assets contains local fonts and their licenses, Lucide license, social preview, covers and original report figures.
 
-## Tech Stack
+## Release checks
 
-- Pure HTML / CSS / JavaScript (no framework)
-- Single-page application with hash-based routing
-- Multi-category project filtering for AI, Data, Vision, and Systems work
-- Fully static — hosted on GitHub Pages
+Open the homepage, #projects/all, #playground and a direct #project/ link on desktop and a phone. Search, filter and return to the library. Verify the current role, reported outcomes and contact links before release. The contact form uses Formspree with a native POST fallback. Only submit intentionally when testing against the real endpoint.
 
-## Run Locally
-
-```bash
-python3 -m http.server 4173 --bind 127.0.0.1
-```
-
-Then open `http://127.0.0.1:4173/`
-
-## Structure
-
-```
-index.html    # Main HTML shell
-script.js     # All portfolio data + rendering logic
-styles.css    # Styles and responsive layout
-assets/       # Project visuals extracted from reports
-```
-
-## Featured Projects
-
-- IntelliQuest — Academic Paper Search Engine (React, Django, PostgreSQL, Docker)
-- Sound Scene Synthesis — long-form DCASE text-to-audio case study with AudioLDM / TangoFlux visuals
-- FathomNet — long-form underwater vision case study with YOLOv8/v11, wavelet preprocessing, and OOD detection
-- Harmful Brain Activity Classification — long-form EEG/spectrogram case study with report visuals
-- Wildlife Trafficking Detection — long-form multimodal marketplace screening case study
-- NYC Job Salary Prediction — NLP + regression
-- Parameter-Efficient ResNet for CIFAR-10
-- Food-11 Classification & Deployment — long-form CNN deployment case study with Kubernetes resource trade-offs
-- Full-Stack Library Management System — Java, Spring MVC, MySQL, RBAC
-
-## Contact
-
-- LinkedIn: https://www.linkedin.com/in/chhatrapathi-sivaji-lakkimsetty/
-- GitHub: https://github.com/chhatrapathisivaji
-- Contact form: https://chhatrapathisivaji.github.io/#contact
-
-© 2026 Chhatrapathi Sivaji Lakkimsetty
+[Portfolio](https://chhatrapathisivaji.github.io/) · [GitHub](https://github.com/chhatrapathisivaji)
