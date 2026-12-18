@@ -1,74 +1,38 @@
 const projects = [
     {
-      slug: "intelliquest",
-      title: "IntelliQuest — Academic Paper Search Engine",
-      dates: "2023",
-      type: "Full-stack web application",
-      course: "Software Engineering Course Project",
-      visual: "search",
-      summary: "A specialized search engine for academic papers with personalized recommendations, advanced filtering, and AI-powered relevance ranking for students, researchers, and faculty.",
-      built: "Full-stack system with React, Django, PostgreSQL, and GPT-powered semantic search, including indexing, filters, and recommendation logic in a 5-person team.",
-      impact: "Delivered a live deployment used by students and faculty, improving the relevance and speed of academic literature discovery.",
-      story: [
-        "IntelliQuest is a specialized academic paper search engine built to help students, researchers, and faculty move beyond keyword search toward semantically relevant recommendations.",
-        "I helped design and implement the full-stack system in a five-person team, using React and Django backed by PostgreSQL. The product combines custom indexing, metadata filters, reading-list workflows, and GPT-powered relevance ranking.",
-        "The deployed system made literature discovery faster and more focused, while giving me end-to-end experience across retrieval design, backend integration, frontend workflows, and cloud deployment.",
-      ],
-      cardStory: [
-        "A full-stack academic paper search engine built for students, researchers, and faculty to move beyond keyword search toward semantically relevant recommendations.",
-        "Built with a five-person team using React, Django, and PostgreSQL, with a custom indexing pipeline and GPT-powered semantic ranking layer. Deployed and actively used by students and faculty for literature review workflows.",
-      ],
-      metrics: [
-        { label: "Team size", value: "5" },
-        { label: "Role", value: "Collaborator" },
-        { label: "Deployment", value: "Digital Ocean" },
-      ],
-      stack: ["React", "Django", "PostgreSQL", "Docker", "AWS", "OpenAI GPT"],
-      details: {
-        problem: "Researchers and students struggle to find, filter, and track academic papers across fragmented databases — no single platform offers personalized recommendations alongside advanced search.",
-        dataset: "Academic papers corpus with keyword, author, journal, citation, and date metadata.",
-        approach: [
-          "Built a React.js frontend with dynamic filtering by keyword, author, publication date, and citation metrics.",
-          "Developed a Django REST backend with PostgreSQL for user profiles, reading lists, and paper metadata.",
-          "Integrated OpenAI GPT for personalized recommendation based on user search history.",
-          "Containerized full stack with Docker and deployed live on Digital Ocean.",
-          "Implemented Google Auth for user authentication and secure sessions.",
-        ],
-        results: [
-          "Deployed the paper search and recommendation service on DigitalOcean.",
-          "Supports advanced filtering by relevance, date, citation count, and journal impact.",
-          "Users can save favorites, create reading lists, and follow authors.",
-        ],
-        role: "Collaborated as a team member on a 5-person software engineering team; contributed to frontend components, backend integration, and quiz/search feature development across multiple pull requests.",
-        takeaways: [
-          "End-to-end full-stack development with React, Django, and PostgreSQL in a team setting.",
-          "Hands-on experience with Docker containerization and cloud deployment on Digital Ocean.",
-          "Practical integration of GPT-based personalization into a production search system.",
-        ],
-        sources: ["Software Engineering course project"],
-      },
-
+      slug:"intelliquest",title:"IntelliQuest",articleTitle:"IntelliQuest Academic Search & Recommendation Platform",dates:"2023 – 2024",
+      type:"Full-stack engineering",course:"NYU · Software engineering",
+      summary:"A research paper search platform with personalized recommendations, profile management and saved reading lists.",
+      stack:["Django REST","PostgreSQL","React","Python","Docker","JavaScript","DigitalOcean"],
+      metrics:[{value:"5",label:"Team members"},{value:"4",label:"Profile resources"},{value:"#7",label:"Merged pull request"}],
+      story:["I implemented the profile backend for a five-person academic search platform. My contribution included Django REST viewsets and serializers for profiles, education, experience and publications. The linked pull request shows the schema and API implementation."],
+      pipeline:[["Profile","The React application collects researcher details."],["REST","Django viewsets expose resources for the profile and associated records."],["Serialize","Separate serializers handle profile updates and related records."],["Store","PostgreSQL stores researcher and paper metadata."]],
+      articleSections:[
+        {title:"My implementation",paragraphs:["I implemented create and update handling for profile data and separate endpoints for education, experience and published articles. Organizing the backend around these resources lets a user update one part of a profile independently."]},
+        {title:"Search and discovery",paragraphs:["Our team combined paper indexing, keyword filters, journal and date metadata, saved lists and GPT-assisted recommendations. I also contributed to frontend components and API integration."]},
+        {title:"Delivery",paragraphs:["The team containerized the application with Docker and deployed it on DigitalOcean. Search, profile editing and reading lists shared the same application backend."]}
+      ]
     },
     {
       slug: "sound-scene-synthesis",
       title: "Sound Scene Synthesis",
       dates: "2025",
       type: "Generative audio",
-      course: "ECE-GY 9173 Machine Listening",
+      course: "NYU · Machine listening",
       visual: "audio",
       articleTitle: "Sound Scene Synthesis for DCASE 2024 Task 7",
       articleSubtitle:
         "Combining AudioLDM, Tango2, and TangoFlux with wavelet-based representations to generate realistic, text-conditioned environmental soundscapes.",
       summary:
-        "A research-style text-to-audio synthesis project for DCASE 2024 Task 7, comparing AudioLDM, Tango2, TangoFlux, and wavelet-scattering representations.",
+        "Text-to-audio benchmarks for DCASE 2024 Task 7 comparing AudioLDM, Tango2, TangoFlux, and wavelet-scattering representations.",
       built:
         "Diffusion-based text-to-audio pipelines with CLAP-aligned conditioning, wavelet features via Kymatio, and a VAE-based reconstruction module.",
       impact:
         "Improved Frechet Audio Distance from a 62.68 baseline to 51.08 on the dev set, demonstrating better text-to-audio alignment and generative quality.",
       context: "Developed as part of a graduate research project in machine listening at NYU.",
       story: [
-        "Sound Scene Synthesis explores how modern text-to-audio diffusion models can generate short environmental soundscapes from prompts that describe both a foreground source and acoustic background.",
-        "The project re-implements the AudioLDM baseline, studies the AudioLDM/Tango2 state-of-the-art pipeline, and tests whether TangoFlux plus wavelet-scattering representations can improve semantic alignment and generative quality.",
+        "I compared six text-to-audio configurations for DCASE Task 7 and worked on a wavelet-based reconstruction pipeline. The question was whether changing the generator improved environmental audio on the same development set.",
+        "I evaluated generation and reconstruction separately. The first tests how closely the output distribution matches the reference recordings. The second tests what information survives a change in audio representation.",
         "On the 60-sample development set, AudioLDM/TangoFlux produced the strongest measured result with FAD 51.08, improving over the AudioLDM baseline at 62.68 and the AudioLDM/Tango2 configuration at 53.59.",
       ],
       cardStory: [
@@ -298,10 +262,10 @@ const projects = [
           ],
         },
         {
-          title: "My Role",
+          title: "Engineering contributions",
           paragraphs: [
-            "This was a graduate machine-listening project at NYU. My work focused on implementing and comparing AudioLDM, Tango2, TangoFlux, and the proposed wavelet-conditioned direction; analyzing FAD results; and helping frame the tradeoffs between architecture, representation, and compute.",
-            "I contributed to the report-backed system design, model comparison, wavelet-VAE direction, and final analysis of how TangoFlux changes text-to-audio synthesis quality under DCASE-style evaluation.",
+            "I compared six synthesis configurations using Fréchet Audio Distance and worked on the wavelet-conditioned pipeline. I analyzed the impact of model choice and representation on generated audio.",
+            "I worked on system design and model comparison, including the wavelet VAE experiments and analysis of the TangoFlux results.",
           ],
         },
       ],
@@ -311,7 +275,7 @@ const projects = [
       title: "FathomNet Fine-Grained Visual Categorization",
       dates: "2025",
       type: "Computer vision",
-      course: "CS-GY 6643 Computer Vision",
+      course: "NYU · Computer vision",
       visual: "vision",
       articleTitle: "FathomNet: Fine-Grained Visual Categorization in Underwater Imagery",
       articleSubtitle:
@@ -324,9 +288,9 @@ const projects = [
         "Achieved 97.12% OOD accuracy and around 91% sAUC while showing that raw-data YOLOv11 was more reliable than visually enhanced inputs for fine-grained detection.",
       context: "Built as a graduate computer vision project at NYU with a focus on robust underwater recognition under depth-driven domain shift.",
       story: [
-        "FathomNet studies underwater object detection in a setting where depth, lighting, turbidity, pose, blur, class imbalance, and incomplete annotations create serious distribution shift.",
-        "The work separates three connected experiments: underwater image enhancement, YOLOv8/YOLOv11 object detection, and out-of-sample detection for deeper-water imagery.",
-        "The strongest OOD pipeline reached 97.12% accuracy and around 91% sAUC on 5,950 underwater images, while detection experiments showed that preprocessing can make images look cleaner to humans but harder for detectors.",
+        "I led feature extraction and model training for underwater imagery. Image enhancement made some frames easier to interpret by eye while degrading object detection, so I compared preprocessing choices using detector performance.",
+        "I trained YOLOv8 and YOLOv11 detectors and built a separate classifier to flag images outside the training distribution. The classifier used ResNet50 features and a Random Forest.",
+        "On 5,950 images, the out-of-distribution classifier reached 97.12% accuracy and roughly 91% sAUC. Those figures measure how well it recognized unfamiliar images, not the detector’s ability to localize objects.",
       ],
       cardStory: [
         "FathomNet 2023 is a fine-grained visual categorization challenge with 290 marine categories and a deliberate depth-based distribution shift: training data covers 0-800m while validation extends to 0-1300m, testing model generalization as underwater visibility degrades. We explored wavelet-based enhancement, YOLOv8/YOLOv11 detection, and a ResNet50 + Random Forest out-of-sample detector.",
@@ -374,7 +338,7 @@ const projects = [
           paragraphs: [
             "Underwater computer vision is hard because the model is not only recognizing objects; it is recognizing them through depth, turbidity, lighting changes, camera variation, blur, pose shifts, occlusion, and incomplete annotations.",
             "The FathomNet 2023 setting makes that difficulty deliberate. Training data comes from shallower water, while validation data reaches deeper environments, so the benchmark tests whether a model can generalize when the visual domain itself changes.",
-            "This project is best understood as three connected experiments: image enhancement, detector comparison, and out-of-sample detection. Together, they ask when preprocessing helps, when modern detector architecture matters, and when the system should recognize that an image is outside the familiar training distribution.",
+            "We evaluated three decisions separately: how to preprocess the image, which detector to run, and when to flag an image as unfamiliar.",
           ],
         },
         {
@@ -547,9 +511,9 @@ const projects = [
           ],
         },
         {
-          title: "Results And Research Lessons",
+          title: "Results under distribution shift",
           paragraphs: [
-            "The most important takeaway is not that one model won in isolation. The project showed how sensitive underwater object detection is to preprocessing, model architecture, class imbalance, and distribution shift.",
+            "Image quality and detection accuracy moved in opposite directions in some trials. Preprocessing needs its own evaluation on the target task before it becomes a default stage.",
             "YOLOv11 on raw data emerged as the strongest practical detector, while wavelet preprocessing revealed a valuable negative result: improving image appearance for humans can reduce the discriminative cues detectors need.",
             "The OOD pipeline added a second layer of robustness by showing that depth shift can be detected explicitly, not just absorbed silently as lower-confidence classification.",
           ],
@@ -560,7 +524,7 @@ const projects = [
           ],
         },
         {
-          title: "My Role And Future Work",
+          title: "Contributions and remaining risks",
           paragraphs: [
             "I led the feature extraction and model-training side of the project, including wavelet-based preprocessing experiments, YOLOv8/YOLOv11 detection training, and the out-of-sample detection pipeline based on ResNet50 features and Random Forest classification.",
             "Future work should combine detector confidence, calibrated OOD scores, depth metadata, and active learning so uncertain underwater samples can be routed into a human-in-the-loop labeling process. A production-ready version would also monitor drift over new camera feeds and continuously learn from newly annotated marine samples.",
@@ -573,7 +537,7 @@ const projects = [
       title: "Harmful Brain Activity Classification",
       dates: "2024",
       type: "Healthcare deep learning",
-      course: "Deep Learning Final Project",
+      course: "NYU · EEG signal classification",
       visual: "eeg",
       articleTitle: "Harmful Brain Activity Classification with Deep Learning on EEG Signals",
       articleSubtitle:
@@ -586,9 +550,9 @@ const projects = [
         "Demonstrated robust seizure and harmful activity detection across 6 classes, with careful generalization analysis across patients and recording conditions.",
       context: "Built as a graduate deep learning project at NYU focused on healthcare signals and careful validation behavior.",
       story: [
-        "Harmful Brain Activity Classification explores how deep learning can support neurocritical-care EEG review, where expert neurologists often need to scan long recordings under time pressure.",
-        "The project compares EfficientNetB0 spectrogram models, EEGNet-ResNet hybrids, GRU-ResNet architectures, and MobileNet-style baselines across 50-second EEG windows and 10-minute spectrogram neighborhoods.",
-        "Rather than framing the result as a single leaderboard number, the work studies training and validation behavior to understand which architectures generalize more reliably under noisy clinical labels.",
+        "I implemented and evaluated two signal pipelines in a three-person team. One used 50-second EEG windows. The other used spectrograms spanning ten minutes around the target event.",
+        "We compared EfficientNetB0, EEGNet-ResNet, GRU-ResNet and MobileNet variants across six activity patterns. I tracked the gap between training and validation loss to identify models that fit the training data too closely.",
+        "The GRU models showed the most consistent validation behavior in our runs. Expert disagreement in the labels limits what these results can tell us about performance in clinical use.",
       ],
       cardStory: [
         "Harmful brain activity classification frames EEG monitoring as a six-class pattern recognition problem in neurocritical care, where detecting seizures and related patterns early is critical. We worked with 50-second EEG windows and 10-minute spectrogram segments from the HMS dataset, annotated under clinically realistic, noisy conditions.",
@@ -637,7 +601,7 @@ const projects = [
           paragraphs: [
             "Electroencephalography is a cornerstone tool in neurocritical care for monitoring brain activity in critically ill patients and detecting seizures early enough to prevent irreversible damage.",
             "In intensive-care settings, continuous EEG monitoring is common, but interpretation still relies heavily on expert neurologists manually reviewing long recordings. That process is time-consuming, expensive, and vulnerable to fatigue.",
-            "This project explores whether deep learning can assist by classifying harmful brain activity from EEG signals and spectrograms. The focus is not only raw model performance, but also stability, generalization, and how different architectures behave over training and validation.",
+            "I compared validation behavior across EEG and spectrogram models to identify which architectures were most sensitive to noisy labels.",
           ],
         },
         {
@@ -740,7 +704,7 @@ const projects = [
         {
           title: "Key Results And Insights",
           paragraphs: [
-            "The most important outcome was comparative rather than a single best score. GRU-based architectures showed the strongest generalization pattern, with validation loss staying close to training loss and little evidence of severe overfitting.",
+            "GRU-based architectures showed the narrowest sustained gap between training and validation loss.",
             "EfficientNet on spectrogram mosaics remained a strong and stable alternative, reinforcing that image backbones can work well when EEG is represented carefully in time-frequency space.",
             "MobileNet and EEGNet were less stable in this setup, which underscores that architecture choice, representation design, and training regime matter heavily for noisy EEG classification tasks.",
           ],
@@ -774,9 +738,9 @@ const projects = [
           ],
         },
         {
-          title: "My Role",
+          title: "Engineering contributions",
           paragraphs: [
-            "This was a three-person NYU Deep Learning course project. My contributions focused on implementing and comparing deep learning pipelines for EEG and spectrogram classification, analyzing training and validation behavior across model families, and helping synthesize the results into a coherent experimental narrative.",
+            "I implemented and compared EEG and spectrogram pipelines in a three-person team, analyzed training and validation behavior and contributed to the model comparison.",
             "I co-designed and implemented multiple deep learning pipelines - EfficientNetB0 on custom spectrogram mosaics, EEGNet-ResNet hybrids, and GRU-ResNet architectures - then led the comparative analysis of training and validation behavior to understand generalization under clinically noisy EEG labels.",
           ],
         },
@@ -787,7 +751,7 @@ const projects = [
       title: "Parameter-Efficient ResNet For CIFAR-10",
       dates: "2024",
       type: "Efficient image classification",
-      course: "Deep Learning Mini Project",
+      course: "NYU · Efficient deep learning",
       visual: "resnet",
       summary:
         "A modified ResNet architecture designed to stay under 5M trainable parameters while achieving strong CIFAR-10 performance.",
@@ -796,9 +760,8 @@ const projects = [
       impact:
         "Reached 93.67% test accuracy with 4.70M parameters, improving over a 0.2790 test-loss baseline under the same budget.",
       story: [
-        "This project asked a practical model-design question: how much CIFAR-10 accuracy can a residual network deliver while staying under a strict 5 million trainable-parameter ceiling?",
-        "The final architecture used compact residual groups, 3 by 3 convolutions, shortcut projections, batch normalization, dropout, and Squeeze-and-Excitation blocks to improve representation quality without inflating model size.",
-        "The model reached 93.67% test accuracy with 4.70M parameters, turning the project into a focused study of accuracy, regularization, and parameter efficiency.",
+        "I helped design, train and evaluate a CIFAR-10 classifier with a hard ceiling of five million trainable parameters. Our network reached 93.67% test accuracy with 4.70 million.",
+        "We used compact residual groups with 3 × 3 convolutions and shortcut projections. Squeeze-and-Excitation blocks let the network weight feature channels without widening every layer."
       ],
       metrics: [
         { label: "Accuracy", value: "93.67%" },
@@ -824,7 +787,7 @@ const projects = [
           "Training accuracy approached near-perfect levels while test accuracy stabilized after roughly 75 epochs, indicating useful generalization under the parameter budget.",
         ],
         role:
-          "Contributed to the team architecture design, training workflow, and model evaluation under constrained-parameter requirements.",
+          "I contributed to residual network design, training and evaluation under the parameter limit.",
         takeaways: [
           "Residual blocks plus SE recalibration provide a strong accuracy-to-parameter tradeoff.",
           "Regularization and controlled width/depth expansion were critical to staying under the 5M-parameter limit.",
@@ -835,12 +798,12 @@ const projects = [
     },
     {
       slug: "food11-ml-deployment",
-      title: "Food-11 Classification And Deployment",
+      title: "Kubernetes Inference Benchmarks",
       dates: "2023",
-      type: "ML deployment",
-      course: "Machine Learning Project",
+      type: "ML infrastructure",
+      course: "NYU · ML systems",
       visual: "food",
-      articleTitle: "Food-11: Deploying Deep CNNs Under Resource Constraints",
+      articleTitle: "Food-11 Inference Deployment & Kubernetes Performance",
       articleSubtitle:
         "A deployment-focused ML project comparing VGG16, MobileNet, and Xception under accuracy, CPU, memory, latency, and Kubernetes autoscaling tradeoffs.",
       summary:
@@ -850,9 +813,8 @@ const projects = [
       impact:
         "Improved accuracy from 0.7621 to 0.8892 while measuring the cost of that gain across CPU, memory, latency, and autoscaling behavior.",
       story: [
-        "Food-11 Classification studies the gap between benchmark accuracy and deployment practicality for image classifiers that need to run under memory, CPU, latency, and autoscaling constraints.",
-        "I compared a frozen VGG16 baseline against MobileNet and Xception, fine-tuned the stronger models, deployed them behind Kubernetes-style serving configs, and evaluated them as production inference candidates rather than offline notebooks.",
-        "Xception reached the strongest reported accuracy at 0.8892, while MobileNet offered a more cost-effective middle ground. The final recommendation weighs accuracy against CPU, memory, response time, and HorizontalPodAutoscaler behavior.",
+        "I trained and deployed three image classifiers and compared their serving costs under load. I wrote the Kubernetes manifests, configured autoscaling from one to five replicas and measured latency, CPU and memory.",
+        "Xception reached 88.92% accuracy against MobileNet’s 87.56%. That extra 1.36 percentage points required 1,550 millicores versus 764 on a single replica. I recommended MobileNet for CPU-constrained deployments and Xception when accuracy justified the additional compute."
       ],
       cardStory: [
         "A deployment-centric CNN study comparing VGG16, MobileNet, and Xception for Food-11 classification, evaluated not just on accuracy but on CPU usage, memory footprint, latency, and Kubernetes autoscaling behavior.",
@@ -863,7 +825,7 @@ const projects = [
         { label: "MobileNet accuracy", value: "0.8756" },
         { label: "HPA max pods", value: "5" },
       ],
-      stack: ["Keras", "VGG16", "MobileNet", "Xception", "Kubernetes", "Docker", "HPA"],
+      stack: ["Kubernetes", "Docker", "Keras", "VGG16", "MobileNet", "Xception", "HPA"],
       details: {
         problem:
           "The baseline Food-11 classifier used VGG16 and reached 0.7621 validation accuracy, but it struggled with confusing classes such as dessert, dairy, seafood, eggs, breads, and mixed food images. The project improved the model while analyzing deployment resource costs.",
@@ -898,7 +860,7 @@ const projects = [
             caption: "The project evaluates model quality and serving cost together instead of optimizing accuracy alone.",
           },
           paragraphs: [
-            "Food-11 looks like a standard image-classification project at first: take a food image and predict one of 11 classes. The interesting part is the deployment track. The goal was not only to raise validation accuracy, but to understand what each accuracy gain costs in CPU, memory, latency, and autoscaling behavior.",
+            "We tested each model against the same classification task and measured CPU, memory and latency under load. The serving budget determined which accuracy gains we could justify.",
             "That makes this a practical ML systems problem. A model that is accurate but too heavy can create cost and latency issues, while a model that is cheap but under-accurate creates poor product behavior. The project compares VGG16, MobileNet, and Xception under those tradeoffs.",
           ],
           items: [
@@ -1037,7 +999,7 @@ const projects = [
           ],
         },
         {
-          title: "My Role",
+          title: "Engineering contributions",
           paragraphs: [
             "I designed and trained the three CNN variants used in the project: the VGG16 baseline, MobileNet, and Xception. I also performed fine-tuning experiments, added callbacks such as early stopping, model checkpoints, and learning-rate reduction, and analyzed qualitative failure modes across food categories.",
             "On the deployment side, I authored Kubernetes YAML for the model deployments and autoscaling setup, collected resource_usage and load_output CSVs, and analyzed the tradeoffs among CPU, memory, latency, transition rate, and model accuracy. The final project recommendation was based on accuracy and cost together, not accuracy alone.",
@@ -1057,7 +1019,7 @@ const projects = [
       title: "NYC Job Salary Range Prediction",
       dates: "2023",
       type: "Data science",
-      course: "CS-GY 6053 Foundation of Data Science",
+      course: "NYU · Data science",
       visual: "salary",
       summary:
         "Regression and NLP project predicting salary ranges for New York City job listings using feature engineering, ANOVA, Random Forest, and XGBoost.",
@@ -1066,9 +1028,9 @@ const projects = [
       impact:
         "Achieved an R² of 0.8478 on 6,634 rows with 30 engineered features, capturing key drivers of salary bands.",
       story: [
-        "NYC Job Salary Range Prediction uses public job-posting data to estimate salary bands from structured role metadata and noisy free-form descriptions.",
-        "I built the pipeline from data cleaning and text processing through feature engineering, ANOVA-style analysis, model comparison, cross-validation, and tuned Random Forest and XGBoost regressors.",
-        "The strongest configuration achieved an R2 of 0.8478 on 6,634 rows with 30 engineered features, making the model useful for job-market analysis and compensation benchmarking.",
+        "I built a regression pipeline for 6,634 New York City job postings. Job descriptions contain useful pay signals, but their format varies widely across agencies.",
+        "I combined text features with structured role metadata, tested the relationships between features and pay, and compared tuned Random Forest and XGBoost regressors using cross-validation.",
+        "The strongest configuration reached an R² of 0.8478 with 30 engineered features. The target was advertised compensation, which can differ from the salary ultimately offered.",
       ],
       cardStory: [
         "A salary prediction system for NYC job listings that combines structured feature engineering with NLP signals from job descriptions.",
@@ -1097,7 +1059,7 @@ const projects = [
           "Important salary drivers included career level, borough, title classifications, and engineered text-derived features.",
         ],
         role:
-          "Owned NLP, feature engineering, and regression model comparison according to the project contribution table.",
+          "I owned text processing, feature engineering and the comparison of regression models.",
         takeaways: [
           "Salary prediction benefits from both structured job attributes and unstructured text processing.",
           "Ensemble models handled nonlinearity better than simple linear assumptions in this dataset.",
@@ -1111,7 +1073,7 @@ const projects = [
   title: "Wildlife Trafficking Detection",
   dates: "2024",
   type: "Multimodal AI",
-  course: "Big Data Project",
+  course: "NYU · Distributed data processing",
   visual: "wildlife",
   articleTitle: "Wildlife Trafficking Detection in Online Marketplaces",
   articleSubtitle:
@@ -1124,9 +1086,9 @@ const projects = [
     "Reached 94.08% accuracy, 93.02% recall, and 85.11% precision, prioritizing high recall on a real-world classification problem.",
   context: "Built as a graduate project at NYU focusing on multimodal systems and responsible AI.",
   story: [
-    "Wildlife Trafficking Detection is a multimodal screening system for online animal-product listings, where suspicious signals may be spread across images, seller text, prices, countries, and categories.",
-    "The project combines Spark-based feature engineering with a PyTorch model that fuses EfficientNet image features, DistilBERT text embeddings, and structured metadata through cross-attention and dense fusion layers.",
-    "On held-out testing data, the system reached 94.08% accuracy, 93.02% recall, and 85.11% precision, intentionally prioritizing recall so fewer suspicious listings would be missed.",
+    "Our screening model flagged 40 of 43 positive listings in the test set. We prioritized recall because a missed listing could disappear before an analyst had a chance to review it.",
+    "I co-designed the Spark feature pipeline and implemented the multimodal classifier in PyTorch. It combines EfficientNet image features, DistilBERT text embeddings and structured listing metadata.",
+    "The model achieved 93.02% recall and 85.11% precision. The false positives make human review essential before any enforcement decision.",
   ],
   cardStory: [
     "Wildlife trafficking increasingly exploits online classified ads, where suspicious listings blend with legitimate ones at scale. We built a multimodal classifier that reasons jointly over text descriptions, product images, price, and seller metadata to flag high-risk listings - helping investigators prioritize limited review capacity on the most suspicious content.",
@@ -1299,7 +1261,7 @@ const projects = [
       ],
     },
     {
-      title: "My Role",
+      title: "Engineering contributions",
       paragraphs: [
         "I co-designed the Spark-based feature engineering pipeline and implemented the multimodal classification model, combining EfficientNet image features, DistilBERT text embeddings, and structured metadata through PyTorch-based fusion layers.",
         "I also led evaluation design around recall-sensitive metrics and confusion-matrix analysis, focusing on how well the model could support screening workflows where missed suspicious listings carry high cost.",
@@ -1332,82 +1294,82 @@ const projects = [
   ],
 },
     {
-      slug: "library-management-system",
-      title: "Full-Stack Library Management System",
-      dates: "2020",
-      type: "Software engineering",
-      course: "Independent full-stack project",
-      visual: "library",
-      summary:
-        "Role-based web application for managing library catalog, issuing, returns, reservations, inventory, and administrative oversight.",
-      built:
-        "Full-stack system with Java, Spring MVC, and MySQL including RBAC, transactional operations, and reporting views.",
-      impact:
-        "Demonstrated concrete software engineering skills in authentication, relational data modeling, and workflow implementation beyond ML projects.",
-      story: [
-        "The Library Management System is a full-stack application for catalog search, issuing, returns, reservations, inventory management, and administrative oversight.",
-        "I designed the workflow around Java, Spring MVC, MySQL, and role-based access control, giving patrons and administrators separate paths through the same relational data model.",
-        "The project is intentionally more software-engineering focused, showing the web, database, authentication, and workflow foundations that later carry into AI product delivery.",
-      ],
-      metrics: [
-        { label: "Stack", value: "Java" },
-        { label: "Database", value: "MySQL" },
-        { label: "Access", value: "RBAC" },
-      ],
-      stack: ["Java", "Spring MVC", "MySQL", "JDBC", "Hibernate", "RBAC"],
-      details: {
-        problem:
-          "Libraries need reliable workflows for cataloging books, tracking availability, managing users, issuing and returning books, handling reservations, and giving administrators clear operational visibility.",
-        dataset:
-          "The system is backed by relational entities for books, patrons, administrators, transactions, reservations, and inventory state.",
-        approach: [
-          "Implemented role-based access control for patrons and administrators.",
-          "Built workflows for catalog search, book issuing, returns, reservations, inventory tracking, and administrative reporting.",
-          "Used Java/Spring MVC patterns with a MySQL persistence layer.",
-        ],
-        results: [
-          "Delivered a structured full-stack web application with separation between user-facing workflows and admin operations.",
-          "Created a practical software foundation that complements later AI/ML work.",
-        ],
-        role:
-          "Designed and implemented the application workflow, database-backed operations, and access-control behavior.",
-        takeaways: [
-          "The project established core web engineering habits: authentication, CRUD design, relational modeling, and workflow clarity.",
-          "These foundations carry into AI products, where models still need reliable user interfaces, storage, and permissions.",
-        ],
-
-      },
+      slug:"library-management-system",title:"Library Transactions & Access Control",
+      articleTitle:"Java Library Management & Transaction Processing",dates:"2020",type:"Software engineering",course:"Independent application",
+      summary:"A Java and Spring MVC application for catalog search, circulation, inventory and reservations.",
+      stack:["Java","Spring MVC","MySQL","Hibernate","JDBC","RBAC"],
+      story:["I built circulation workflows for patrons and administrators using Spring MVC and MySQL. A checkout connects a patron, an item and its availability. A return changes both the transaction record and inventory state."],
+      metrics:[{label:"Access roles",value:"2"},{label:"Persistence",value:"MySQL"}],
+      pipeline:[["Catalog","Find a title and check inventory."],["Access","Separate patron requests from administrative operations."],["Circulation","Record issues, returns and reservations."],["Inventory","Reflect availability in the catalog and administrative reports."]],
+      articleSections:[
+        {title:"Data model",paragraphs:["I modeled patrons, administrators, inventory, reservations and circulation transactions as related records. The transaction history preserves who borrowed an item, while the catalog exposes current availability."]},
+        {title:"Authorization boundary",paragraphs:["Patrons search and request items. Administrators manage inventory and circulation. I implemented role-based access to separate the two sets of operations."]},
+        {title:"A failure case worth testing",paragraphs:["Two requests for the final copy can both see it as available. I built a separate Java 21 service to exercise this race and test how a system handles duplicate submissions. The example runs independently of the original application."]}
+      ],lab:"api"
     },
   ];
 
 // Professional summaries omit internal prompts, documents and customer records.
 projects.unshift(
   {
-    slug: "agent-evaluation", title: "LLM & Agent Evaluation", type: "Agentic AI",
-    dates: "2025 – 2026", course: "Handshake AI", lab: "agent",
-    summary: "Testing generated code and agent workflows across 500+ runs a day.",
-    stack: ["Python", "LLM evaluation", "Regression testing", "Failure analysis"],
-    metrics: [{value:"500+",label:"Daily evaluations"},{value:"8",label:"Benchmark categories"},{value:"39%",label:"Shorter runtime"}],
-    story: ["A plausible code sample can fail the moment it runs. I built Python evaluation pipelines to execute prompts, validate the output and classify failures so the team could compare model releases."],
-    pipeline: [
-      ["Run", "A benchmark task pairs a prompt with the behavior expected from its response."],
-      ["Validate", "Execution checks catch code that looks convincing but produces the wrong output."],
-      ["Classify", "Grouping failures by category separates correctness issues from ungrounded claims and edge cases."],
-      ["Compare", "A consistent benchmark allows the team to spot regressions between versions."]
+    slug:"agent-evaluation", title:"LLM Evaluation & Agent Reliability", type:"Agentic AI",
+    dates:"2025 – 2026",course:"Handshake AI",lab:"evaluation",
+    articleTitle:"LLM Evaluation Infrastructure & Agent Reliability Engineering",
+    summary:"I built Python pipelines for 500+ daily evaluations and cut execution time by 39%.",
+    stack:["Python","Regression testing","Failure analysis","Benchmark design","Profiling"],
+    metrics:[{value:"500+",label:"Daily runs"},{value:"8",label:"Benchmark categories"},{value:"~60% → 85%+",label:"Code test pass rate"},{value:"1.8 → 1.1 s",label:"Runtime per evaluation"}],
+    story:["I engineered Python infrastructure to execute model-generated code, validate responses and classify failures across releases. The system handled more than 500 evaluation runs a day. My team could compare versions against the same checks and isolate which behaviors changed."],
+    pipeline:[
+      ["Dataset","Define the task and an observable condition for success. Group related cases so rare failures remain visible."],
+      ["Execution","Run prompts against the versions under comparison. Pair each output with the task that produced it."],
+      ["Response","Separate the generated answer from any intermediate action. A correct-looking answer can follow an incorrect tool call."],
+      ["Validation","Compare the observed result with the expected behavior. For generated code, this includes execution-based checks."],
+      ["Failures","Separate a wrong result from an unsupported claim or an execution error. Each leads to a different investigation."],
+      ["Scoring","Aggregate cases by category and count failures alongside the overall pass rate."],
+      ["Regression","Look for baseline passes that fail on the new version, even if the overall score rises."],
+      ["Reporting","Review counts, representative failures and runtime together when assessing a release."]
     ],
-    articleSections: [
-      {title:"Making results comparable", paragraphs:["An overall pass rate can hide a drop on a small group of tasks. I standardized the evaluation workflow across eight benchmark categories, including code correctness, hallucinations and response quality. Testing challenging inputs made it easier to see which cases a change affected."]},
-      {title:"Where the time went", paragraphs:["I profiled execution logs to find slow stages in the evaluation pipeline and refactored the Python components responsible. Average runtime per execution fell from 1.8 seconds to 1.1 seconds. This measures the evaluation workflow, separate from the time an end user waits for a generated answer."]},
-      {title:"Reading the results", paragraphs:["Code evaluation pass rates went from roughly 60% to at least 85% on the internal checks. The result depends on which tasks and failure conditions the benchmark covers. Passing a fixed suite cannot guarantee that a new agent trajectory will succeed."]}
+    articleSections:[
+      {title:"What I owned",paragraphs:["I built the pipeline from prompt execution through response validation and reporting. I standardized regression tests across eight categories, including code correctness, hallucinations and response quality. I also developed adversarial and edge-case scenarios for agent workflows."]},
+      {title:"Example regression: a lost booking response",paragraphs:["In my synthetic benchmark, an agent books a slot. The service accepts the booking, but the response times out. On retry the agent creates a new request ID. The final message can still sound correct even though the second request risks a duplicate booking."],
+       items:[{label:"Expected action",text:"Retry with the original request ID."},{label:"Observed action",text:"The candidate sends a new ID. The baseline preserved the old one."},{label:"Decision",text:"Treat the change as a regression. Inspect the request trace and add it to the release checks."}]},
+      {title:"Performance engineering",paragraphs:["I profiled execution logs and refactored high-latency Python stages. Runtime fell from 1.8 to 1.1 seconds per evaluation, a 39% reduction."]},
+      {title:"Reading the internal benchmark",paragraphs:["Code-test pass rates rose from roughly 60% to at least 85% on the internal suite. That rate describes generated code on the tested tasks. Agent task completion, retrieval accuracy and end-user response time are separate measurements."]},
+      {title:"Public benchmark with synthetic traces",paragraphs:["I created a separate 12-case benchmark with synthetic responses for this portfolio. Its candidate fixes four failures and introduces one. The dashboard scores both traces in the browser and exposes every expected value, observed output and threshold. The booking scenario and example categories are illustrative. No employer prompts, datasets or logs are included."]}
+    ]
+  },
+  {
+    slug:"reservation-api",title:"Reservation API",type:"Software engineering",course:"Independent reference implementation",dates:"2026",lab:"api",
+    summary:"A Java service that protects the last slot under concurrent requests and retries.",
+    stack:["Java 21","Spring Boot","JUnit","Spring MVC","Maven","MockMvc","Concurrency","REST"],
+    metrics:[{value:"32",label:"Concurrent attempts"},{value:"1",label:"Successful creation"},{value:"7",label:"Passing tests"}],
+    story:["A client times out after submitting a booking. Did the request fail, or did the response get lost? I built a Spring Boot service that gives an identical retry a distinct response without allocating a second slot."],
+    pipeline:[["POST","The client sends a customer and request ID to /slots/1/reservations."],["Validate","Spring MVC deserializes the JSON. The service checks both identifiers before changing state."],["Reserve","A synchronized method checks and writes ownership inside one critical section."],["Respond","A first booking returns 201, a replay 200, a conflict 409 and invalid input 400."]],
+    articleSections:[
+      {title:"The invariant",paragraphs:["A slot has at most one owner. Reading availability and then writing ownership in separate operations leaves a race. The service performs both inside a synchronized method. It retains the winning customer and request ID to recognize replays."]},
+      {title:"One endpoint, four outcomes",table:{columns:["Request","Status","State change"],rows:[["Valid, slot free","201 Created","Owner recorded"],["Exact retry","200 OK","None"],["Different booking","409 Conflict","None"],["Missing identifier","400 Bad Request","None"]]}},
+      {title:"Concurrency test",paragraphs:["The JUnit test releases 32 virtual threads against the same service instance. It checks that one request wins and 31 conflict. MockMvc tests cover HTTP status codes, invalid payloads, retries and availability."]},
+      {title:"Scaling beyond one JVM",paragraphs:["The service deliberately stores one booking in memory. A restart clears it. Separate replicas would require a shared transactional store, a unique constraint on the slot and a durable, customer-scoped request key. The browser lab simulates this contract locally."]}
+    ]
+  },
+  {
+    slug:"credit-risk",title:"Credit Risk & Collections",type:"Data science",course:"Tiger Analytics",dates:"2022 – 2023",
+    summary:"I segmented over a million customer records to prioritize collections and forecast portfolio risk.",
+    stack:["Python","SQL","Forecasting","Clustering","Spark","Java","Spring Boot"],
+    metrics:[{value:"1M+",label:"Customer records"},{value:"$4.5M",label:"Estimated risk mitigation"}],
+    story:["I combined customer segmentation with time-series forecasting to help risk teams decide where to focus collections efforts. My engineering work at Tiger Analytics also included reusable Java processing modules, Spring Boot APIs and Spark batch jobs."],
+    articleSections:[
+      {title:"From records to priorities",paragraphs:["I applied hierarchical clustering to customer records to surface groups with similar behavior. Those segments informed how operations teams prioritized outreach. I used historical time windows to evaluate forecasts of portfolio risk."]},
+      {title:"Interpreting the estimate",paragraphs:["Backtesting indicated an estimated $4.5M in risk mitigation. That is a historical model-based estimate. Actual losses depend on customer behavior, economic conditions and which interventions a team adopts."]}
     ]
   },
   {
     slug:"production-rag", title:"Citation-Grounded RAG", type:"Generative AI",
     dates:"2025 – 2026", course:"Handshake AI", lab:"retrieval",
-    summary:"Answering protocol questions with hybrid retrieval and verifiable sources.",
+    summary:"I combined hybrid retrieval with source citations. The system answered 95% of internal protocol questions correctly.",
     stack:["Python","LangChain","Embeddings","Hybrid retrieval","RAG"],
     metrics:[{value:"95%",label:"Internal answer accuracy"},{value:"4.7s",label:"Reported response window"}],
-    story:["When a question depends on the wording of a protocol, someone needs to check the source behind the answer. I built a production retrieval-augmented generation application that connects an answer to the passage it came from."],
+    story:["At Handshake AI, I built a retrieval system for protocol questions. Each answer links to the source passage so reviewers can verify the wording. On an internal test set, the application achieved 95% answer accuracy within 4.7 seconds."],
     pipeline:[
       ["Chunk","Break protocols into passages while preserving a reference back to the source."],
       ["Retrieve","Combine exact terms with embedding similarity to handle identifiers and paraphrased questions."],
@@ -1423,10 +1385,10 @@ projects.unshift(
   {
     slug:"forecasting",title:"Operational Forecasting",type:"Data science",
     dates:"2026 – Present",course:"Relic Solutions LLC",lab:"prediction",
-    summary:"Connecting reusable data preparation to forecasts for operational planning.",
+    summary:"My Java and Python pipelines cut manual preparation by 35% and improved forecast accuracy by 24%.",
     stack:["Python","Java","Time series","Feature engineering","Data validation"],
     metrics:[{value:"24%",label:"Forecast accuracy gain"},{value:"35%",label:"Less manual preparation"},{value:"12+",label:"Recurring patterns"}],
-    story:["A forecast is only as useful as the data available when someone has to make a decision. I work on the preparation and modeling steps that turn historical records and current operational data into planning inputs."],
+    story:["At Relic Solutions, I built Java and Python components for preparing operational data, validating inputs and running forecasts. The workflow cut manual preparation by 35% and improved forecast accuracy by 24% relative to the previous approach."],
     pipeline:[
       ["Ingest","Bring historical and operational records into a reusable processing workflow."],
       ["Validate","Standardize the data and validate inputs before running the model."],
@@ -1436,7 +1398,7 @@ projects.unshift(
     articleSections:[
       {title:"Reducing repeat work",paragraphs:["I developed reusable Java processing components alongside Python pipelines for ingestion, transformation, validation and model execution. Reusing these steps reduced manual data preparation by 35%."]},
       {title:"What changed in the forecast",paragraphs:["My work on features and forecasting identified more than twelve recurring patterns. Forecast accuracy improved by 24% relative to the previous workflow. The percentage is an internal comparison, not an absolute accuracy score."]},
-      {title:"A useful stress test",paragraphs:["A model can look accurate when neighboring dates appear in both training and testing. For a new series I would hold out a later period, compare against a seasonal baseline, then inspect errors by forecast horizon. The playground uses an illustrative series to show one such comparison."]}
+      {title:"Validation design",paragraphs:["A random train-test split can leak seasonal patterns across neighboring dates. In my public simulation, forecast errors come from rolling historical windows and four later weeks are withheld for scoring. This example uses synthetic demand data."]}
     ]
   },
   {
@@ -1456,40 +1418,47 @@ projects.unshift(
       {title:"Why this task",paragraphs:["Mastermind supplies a clear record of each guess and the evidence available to the player. A model can explain a strategy eloquently while its next move contradicts earlier feedback. That makes the sequence of actions worth examining directly."]},
       {title:"My research focus",paragraphs:["I benchmarked language-model information seeking against Bayesian and algorithmic approaches. Human gameplay supplied a separate point of comparison for how players refine guesses."]},
       {title:"What to measure",items:["Consistency with the feedback so far.","How effectively a move narrows the space of possible codes.","Whether behavior resembles the decisions in human gameplay."]},
-      {title:"Limits of the comparison",paragraphs:["Resembling a human player and solving efficiently are different objectives. The project overview describes the comparison but does not publish a reproducible leaderboard, so I have left out model rankings."]}
+      {title:"Limits of the comparison",paragraphs:["Resembling a human player and solving efficiently are different objectives. A player can use feedback consistently and still take more turns than an information-maximizing strategy."]}
     ]
   }
 );
 
-const featured = ["agent-evaluation","production-rag","forecasting","mastermind","wildlife-trafficking-ads","sound-scene-synthesis"];
+const featured = ["agent-evaluation","production-rag","forecasting","reservation-api","food11-ml-deployment","intelliquest"];
 const catalog = {
-  "agent-evaluation": ["Agentic AI", "Software"],
-  "production-rag": ["Generative AI", "Software"],
-  forecasting: ["Data science", "Data engineering"],
-  mastermind: ["Agentic AI", "Research"],
-  "wildlife-trafficking-ads": ["Data science", "Data engineering", "Research"],
-  "sound-scene-synthesis": ["Generative AI", "Research"],
-  "harmful-brain-activity-classification": ["Data science", "Research"],
-  "fathomnet-visual-categorization": ["Data science", "Research"],
-  intelliquest: ["Software", "Generative AI"],
-  "resnet-cifar10-under-5m": ["Data science", "Research"],
-  "food11-ml-deployment": ["Software", "Data science"],
-  "nyc-salary-range-prediction": ["Data science"],
-  "library-management-system": ["Software"]
+  "agent-evaluation": ["Agentic AI","ML infrastructure","Software engineering"],
+  "production-rag": ["Generative AI","Software engineering"],
+  forecasting: ["Data science","ML infrastructure"],
+  "reservation-api": ["Software engineering"],
+  "food11-ml-deployment": ["ML infrastructure","Software engineering","Data science"],
+  intelliquest: ["Software engineering","Generative AI"],
+  "credit-risk": ["Data science"],
+  "library-management-system": ["Software engineering"],
+  mastermind: ["Agentic AI","Applied research"],
+  "wildlife-trafficking-ads": ["Data science","ML infrastructure","Applied research"],
+  "sound-scene-synthesis": ["Generative AI","Applied research"],
+  "harmful-brain-activity-classification": ["Data science","Applied research"],
+  "fathomnet-visual-categorization": ["Data science","Applied research"],
+  "resnet-cifar10-under-5m": ["Data science","Applied research"],
+  "nyc-salary-range-prediction": ["Data science"]
 };
+const github = "https://github.com/chhatrapathisivaji/";
+const sourceRoot = github+"chhatrapathisivaji.github.io/tree/main/engineering/";
 const publicLinks = {
-  mastermind: ["Research overview", "Codebreaker-using-LLM"],
-  "wildlife-trafficking-ads": ["GitHub repository", "wildlife-trafficking-detection"],
-  "nyc-salary-range-prediction": ["Project dataset", "CSGY_6053_Project"]
+  "agent-evaluation":["Public benchmark & tests",sourceRoot+"evaluation"],
+  "reservation-api":["Java service & tests",sourceRoot+"reservations"],
+  intelliquest:["Merged backend contribution","https://github.com/ShaktidharK1997/IntelliQuest/pull/7"],
+  mastermind:["Research overview",github+"Codebreaker-using-LLM"],
+  "wildlife-trafficking-ads":["GitHub repository",github+"wildlife-trafficking-detection"],
+  "nyc-salary-range-prediction":["Project dataset",github+"CSGY_6053_Project"]
 };
 const cardDescriptions = {
-  "sound-scene-synthesis": "Comparing diffusion models for text-to-audio generation on DCASE soundscapes.",
-  "wildlife-trafficking-ads": "Screening listings with images, text and metadata at 93% test recall.",
-  intelliquest: "Academic paper search with personalized ranking, saved papers and advanced filters.",
-  "harmful-brain-activity-classification": "Combining EEG windows and spectrograms to classify six patterns of brain activity.",
-  "fathomnet-visual-categorization": "Detecting deep-sea organisms and recognizing unfamiliar categories.",
-  "resnet-cifar10-under-5m": "Reaching 93.67% accuracy with fewer than five million parameters.",
-  "food11-ml-deployment": "From training image classifiers to serving predictions on Kubernetes.",
-  "nyc-salary-range-prediction": "Estimating salary ranges from 6,634 New York City job listings.",
-  "library-management-system": "Managing reservations, checkouts and inventory with role-based access."
+  "sound-scene-synthesis":"I compared six text-to-audio configurations and evaluated a wavelet-based reconstruction pipeline.",
+  "wildlife-trafficking-ads":"Our multimodal classifier flagged 40 of 43 positive test listings using image, text and marketplace data.",
+  intelliquest:"I implemented Django REST endpoints and serializers for researcher profiles in a five-person search platform.",
+  "harmful-brain-activity-classification":"Combining EEG windows and spectrograms to classify six patterns of brain activity.",
+  "fathomnet-visual-categorization":"Detecting deep-sea organisms and recognizing unfamiliar categories.",
+  "resnet-cifar10-under-5m":"Reaching 93.67% accuracy with fewer than five million parameters.",
+  "food11-ml-deployment":"I benchmarked three Kubernetes inference services. Gaining 1.36 accuracy points doubled CPU usage.",
+  "nyc-salary-range-prediction":"Estimating salary ranges from 6,634 New York City job listings.",
+  "library-management-system":"Role-based access, catalog search and inventory transactions in Spring MVC."
 };

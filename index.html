@@ -6,7 +6,7 @@
   <title>Chhatrapathi Sivaji Lakkimsetty | Applied AI Engineer &amp; Data Scientist</title>
   <meta name="description" content="Chhatrapathi Sivaji Lakkimsetty, New York. Applied AI, agent evaluation, retrieval systems, predictive modeling and software engineering.">
   <meta property="og:title" content="Chhatrapathi Sivaji | Applied AI &amp; Data Science">
-  <meta property="og:description" content="Selected work in agent evaluation, generative AI and predictive modeling.">
+  <meta property="og:description" content="Agent evaluation, generative AI, Java and Spring Boot services, and predictive modeling.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chhatrapathisivaji.github.io/">
   <meta property="og:image" content="https://chhatrapathisivaji.github.io/assets/preview.png">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://chhatrapathisivaji.github.io/">
   <link rel="icon" href="assets/favicon.png">
   <link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=ai1">
+  <link rel="stylesheet" href="styles.css?v=systems2">
   <script>
     try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch {}
   </script>
@@ -85,12 +85,13 @@
         <a href="#top" aria-current="location">Home</a>
         <a href="#projects">Work</a>
         <a href="#experience">Experience</a>
-        <a href="#playground">AI Playground</a>
+        <a href="#playground">AI Systems Lab</a>
+        <a href="#skills">Expertise</a>
         <a href="#about">About</a>
       </nav>
       <div class="actions">
         <button class="icon-btn" id="theme" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="icon" aria-hidden="true"><use href="#Moon"/></svg></button>
-        <a class="btn small" href="#contact">Let's talk <svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg></a>
+        <a class="btn small" href="#contact">Get in touch <svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg></a>
         <button class="icon-btn" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg class="icon" aria-hidden="true"><use href="#Menu"/></svg></button>
       </div>
     </div>
@@ -101,10 +102,10 @@
         <div class="intro">
           <p class="signature">Chhatrapathi Sivaji Lakkimsetty</p>
           <h1>Applied AI Engineer<br>&amp; <em>Data Scientist.</em></h1>
-          <p class="lead">I evaluate AI agents, build retrieval systems, and turn operational data into forecasts teams can use.</p>
+          <p class="lead">I build AI systems and the software behind them, from agent evaluation and document retrieval to Java services and forecasting pipelines.</p>
           <div class="row hero-buttons">
             <a class="btn" href="#projects">Explore work <svg class="icon" aria-hidden="true"><use href="#ArrowDown"/></svg></a>
-            <a class="btn outline" href="#playground"><svg class="icon" aria-hidden="true"><use href="#FlaskConical"/></svg> AI Playground</a>
+            <a class="btn outline" href="#playground/evaluation"><svg class="icon" aria-hidden="true"><use href="#FlaskConical"/></svg> AI Systems Lab</a>
           </div>
           <p class="current"><svg class="icon" aria-hidden="true"><use href="#MapPin"/></svg> New York, NY <span></span> <a href="#experience">Data Scientist at <strong>Relic Solutions</strong></a></p>
         </div>
@@ -132,19 +133,29 @@
           <a class="textlink" href="#projects/all">All projects <svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg></a>
         </div>
         <div id="featured" class="grid"></div>
+        <div class="source-row"><span class="micro">Public engineering work</span>
+          <a class="textlink" href="https://github.com/chhatrapathisivaji/chhatrapathisivaji.github.io/tree/main/engineering/evaluation" target="_blank" rel="noopener">Evaluation suite <svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg></a>
+          <a class="textlink" href="https://github.com/chhatrapathisivaji/chhatrapathisivaji.github.io/tree/main/engineering/reservations" target="_blank" rel="noopener">Spring Boot API <svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg></a>
+          <a class="textlink" href="https://github.com/ShaktidharK1997/IntelliQuest/pull/7" target="_blank" rel="noopener">Merged Django contribution <svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg></a>
+        </div>
       </section>
       <section class="section lined" id="experience">
         <div class="wrap split">
           <div>
             <h2>Experience<span>.</span></h2>
-            <a class="textlink" href="#skills">Explore expertise <svg class="icon" aria-hidden="true"><use href="#ArrowDown"/></svg></a>
+            <a class="textlink" href="#skills">Technical expertise <svg class="icon" aria-hidden="true"><use href="#ArrowDown"/></svg></a>
           </div>
           <div id="roles"></div>
         </div>
       </section>
       <section id="playground" class="section">
         <div class="wrap">
-          <div class="section-head"><h2>AI Playground<span>.</span></h2><span class="micro">Interactive simulations</span></div>
+          <div class="section-head"><h2>AI Systems Lab<span>.</span></h2>
+            <div class="switches" role="group" aria-label="Level of technical detail">
+              <button id="tryLab" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#Play"/></svg> Interactive</button>
+              <button id="engLab" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#CodeXml"/></svg> Engineering</button>
+            </div>
+          </div>
           <div class="lab">
             <div class="lab-menu" id="labs" role="group" aria-label="Choose experiment"></div>
             <div class="lab-body" id="experiment"></div>
@@ -159,9 +170,10 @@
         <div class="wrap split">
           <h2>About me<span>.</span></h2>
           <div class="bio">
-            <p>My first projects were Java applications. Today I’m just as interested in what happens when a program gives a different answer every time it runs.</p>
-            <p>At Tiger Analytics, I worked on credit risk and support automation. At NYU, I got to study how models listen to a city street, recognize underwater images and reason through a game of Mastermind.</p>
-            <p>That curiosity carried into my work at Handshake AI, where I built tests for generated code and a system for finding answers in documents. Today I work on forecasting and AI services at Relic Solutions in New York.</p>
+            <p>I’m a New York–based engineer and data scientist. I build the services that run AI systems and the tests that tell us when to trust them.</p>
+            <p>At Relic Solutions, I build forecasting pipelines and integrate cloud AI services. At Handshake AI, I built the infrastructure for comparing model releases and a retrieval system that tied answers to source documents.</p>
+            <p>My software work spans Java services at EPAM, distributed data processing and credit risk analytics at Tiger Analytics, and model deployment at NYU. I care about the decisions behind the numbers. When is a faster model worth a drop in accuracy? Which regression should block a release?</p>
+            <p>During my MS in Computer Science at NYU, I studied how to measure the quality of generated soundscapes and how a language model uses feedback in a game of Mastermind.</p>
             <div id="education"></div>
             <div id="community"></div>
           </div>
@@ -200,9 +212,10 @@
     <article id="detail" class="wrap section" hidden></article>
   </main>
   <footer class="lined"><div class="wrap row"><small>© 2026 Chhatrapathi Sivaji Lakkimsetty</small><a class="textlink" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#ArrowUp"/></svg></a></div></footer>
-  <script src="projects.js?v=ai1"></script>
-  <script src="script.js?v=ai1"></script>
-  <script src="field.js?v=ai1"></script>
-  <script src="playground.js?v=ai1"></script>
+  <script src="projects.js?v=systems2"></script>
+  <script src="script.js?v=systems2"></script>
+  <script src="field.js?v=systems2"></script>
+  <script src="engineering/evaluation/benchmark.js?v=systems2"></script>
+  <script src="playground.js?v=systems2"></script>
 </body>
 </html>

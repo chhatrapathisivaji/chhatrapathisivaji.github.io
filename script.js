@@ -2,24 +2,61 @@ const id = name => document.getElementById(name);
 const icon = name => '<svg class="icon" aria-hidden="true"><use href="#' + name + '"/></svg>';
 const homeTitle = document.title;
 const roles = [
-  ["Relic Solutions LLC","Data Scientist","Jul 2026 – Present","New York, NY",
-    "I build forecasting workflows and integrate AI services with FastAPI, Pydantic and Amazon Bedrock. My data pipelines use Java and Python to prepare and validate operational records, reducing manual preparation by 35%.",
-    "forecasting"],
-  ["Handshake AI","AI Research Fellow","Oct 2025 – Jul 2026","New York, NY · Contract",
-    "I built a LangChain application for answering protocol questions with citations. I also developed Python checks for generated code, classified agent failures and standardized regression tests across eight benchmark categories.",
-    "agent-evaluation"],
-  ["Tiger Analytics","Data Analyst","Jun 2022 – May 2023","Chennai, India",
-    "I worked on risk segmentation and forecasting across more than a million customer records. I also built a Tiny-RoBERTa intent classifier with Azure Bot Framework to route over 10,000 queries a day, reducing manual routing by 42%."],
-  ["Tiger Analytics","Data Science Intern","Oct 2021 – May 2022","Chennai, India",
-    "I built PySpark and SQL workflows for more than 500 GB of industrial data and used A/B tests and cohort analysis to examine retention. The internship led to a full-time role on the analytics team."],
-  ["EPAM Systems","Java Developer Trainee","Aug 2020 – Jun 2021","Hyderabad, India",
-    "I developed Java services with Spring MVC, implemented relational persistence with Hibernate and JDBC, and tested application logic with JUnit. This is where I learned to separate the API, business logic and data layers."]
+  {
+    company:"Relic Solutions LLC", role:"Data Scientist", dates:"Jul 2026 – Present", place:"New York, NY",
+    focus:"Cloud AI services, data quality and forecasting",
+    contributions:[
+      "I integrate Amazon Bedrock into Python services using FastAPI and Pydantic. I work with Lambda, S3, OpenSearch and DynamoDB for cloud processing, retrieval and storage.",
+      "I built reusable Java components and Python pipelines for ingestion, transformation, validation and model execution. The workflow reduced manual data preparation by 35%.",
+      "I identified more than a dozen recurring patterns in operational data and improved forecast accuracy by 24% relative to the prior workflow."
+    ], stack:"Java · Python · FastAPI · Pydantic · AWS · Amazon Bedrock", work:["forecasting"]
+  },
+  {
+    company:"Handshake AI", role:"AI Research Fellow", dates:"Oct 2025 – Jul 2026", place:"New York, NY · Contract",
+    focus:"Agent evaluation, regression testing and retrieval",
+    contributions:[
+      "I engineered Python pipelines for 500+ daily evaluations, from prompt execution through code validation, failure classification and benchmark reporting.",
+      "I standardized eight evaluation categories across releases. Code pass rates rose from roughly 60% to at least 85% on internal checks. Profiling and refactoring slow stages cut runtime per evaluation from 1.8 to 1.1 seconds.",
+      "I built a LangChain application that combined hybrid retrieval with citations. It achieved 95% answer accuracy within 4.7 seconds on an internal set of protocol questions."
+    ], stack:"Python · LangChain · Embeddings · Benchmark design · Failure analysis", work:["agent-evaluation","production-rag"]
+  },
+  {
+    company:"Tiger Analytics", role:"Data Analyst", dates:"Jun 2022 – May 2023", place:"Chennai, India",
+    focus:"Java services, credit risk and support automation",
+    contributions:[
+      "I built Spring Boot REST APIs and reusable Java processing modules, with JUnit tests for application logic. Spark and Hadoop batch jobs fed SQL workflows for validation and cohort analysis.",
+      "I segmented more than a million customer records and built time-series forecasts to inform collections decisions. Backtesting estimated $4.5M in credit risk mitigation.",
+      "I deployed a Tiny-RoBERTa classifier with Azure Bot Framework to route 10,000+ daily queries, cutting manual routing by 42%."
+    ], stack:"Java · Spring Boot · JUnit · Spark · SQL · Azure · Python",work:["credit-risk"]
+  },
+  {
+    company:"Tiger Analytics", role:"Data Science Intern", dates:"Oct 2021 – May 2022", place:"Chennai, India",
+    focus:"Distributed processing and experimentation",
+    contributions:[
+      "I built PySpark and SQL workflows for more than 500 GB of industrial data. I used cohort analysis and A/B tests to examine retention, and translated anomalies into quality checks and dashboards for operations teams."
+    ], stack:"PySpark · Spark SQL · Hive · Tableau · Python"
+  },
+  {
+    company:"EPAM Systems",role:"Java Developer Trainee",dates:"Aug 2020 – Jun 2021",place:"Hyderabad, India",
+    focus:"Java backend development, REST APIs and persistence",
+    contributions:[
+      "I developed modular Java 8 applications and REST endpoints in Spring Boot and Spring MVC. I separated HTTP handling from service logic and used dependency injection to connect components.",
+      "I mapped relational entities with Spring Data JPA and Hibernate, implemented CRUD operations, and used JDBC and SQL for direct database access.",
+      "I built reusable processing components using interfaces, generics, collections, streams and lambda expressions. I also implemented multithreaded processing and exception handling.",
+      "I tested application logic with JUnit, debugged defects, and used Git, Maven and Gradle to manage source code, dependencies and builds."
+    ],stack:"Java 8+ · OOP · Spring Boot · Spring MVC · JPA · Hibernate · JDBC · SQL · JUnit · Maven · Gradle"
+  }
 ];
+
 const domains = [
-  ["Workflow","Agentic & generative AI","I test agent behavior and build retrieval systems. The most useful question for me is where an answer went wrong.", "Python · LangChain · Bedrock · Hybrid retrieval · LLM evaluation", ["agent-evaluation","production-rag","mastermind"]],
-  ["ChartNoAxesCombined","Data science & machine learning","I use historical data to forecast demand and measure performance across time, classes and cohorts.", "Forecasting · A/B testing · PyTorch · NLP · scikit-learn", ["forecasting","harmful-brain-activity-classification","nyc-salary-range-prediction"]],
-  ["CodeXml","Software engineering","I design APIs, structure backend services and test the application logic around models.", "Java · Spring Boot · Python · FastAPI · SQL · JUnit", ["intelliquest","library-management-system","food11-ml-deployment"]],
-  ["Database","Data engineering & cloud","I connect data preparation, model execution and deployment in repeatable workflows.", "PySpark · Hadoop · AWS · Docker · Databricks · MLflow", ["wildlife-trafficking-ads","forecasting"]]
+  ["Workflow","Agentic AI & evaluation","Agent workflows, tool selection, argument validation, execution checks, failure classification and regression analysis.", "Python · Benchmarking · Agent reliability", ["agent-evaluation","mastermind"]],
+  ["BrainCircuit","Generative AI & retrieval","Hybrid retrieval, chunking, embeddings, citation grounding and multimodal generation.", "LangChain · LangGraph · Amazon Bedrock · OpenSearch · Hugging Face", ["production-rag","sound-scene-synthesis"]],
+  ["CodeXml","Backend & application engineering","REST contracts, serialization, dependency injection, relational modeling and concurrency.", "Java · Python · JavaScript · Spring Boot · Spring MVC · Django REST · FastAPI · Hibernate · JDBC · JPA", ["reservation-api","intelliquest","library-management-system"]],
+  ["ChartNoAxesCombined","Data science & experimentation","Forecasting, clustering, cohort analysis, hypothesis testing and A/B experiments.", "Python · SQL · R · scikit-learn · SciPy · Tableau", ["forecasting","credit-risk","nyc-salary-range-prediction"]],
+  ["Network","Machine learning & research","Model selection, multimodal fusion, image classification and out-of-distribution detection.", "PyTorch · TensorFlow · Transformers · MLflow", ["wildlife-trafficking-ads","harmful-brain-activity-classification","fathomnet-visual-categorization"]],
+  ["Database","Distributed data & storage","Building batch pipelines and queryable datasets for forecasting and inference.", "Spark · PySpark · Hadoop · Hive · Spark SQL · Databricks · PostgreSQL · MySQL · DynamoDB", ["wildlife-trafficking-ads","forecasting","intelliquest"]],
+  ["Cloud","Cloud & deployment","Cloud-integrated AI services, containerized inference, load testing and autoscaling.", "AWS Lambda · S3 · Azure · Docker · Kubernetes", ["food11-ml-deployment","forecasting"]],
+  ["GitBranch","Testing & delivery","Unit testing, concurrency tests, regression gates, CI/CD and runtime profiling.", "JUnit · MockMvc · Git · Gradle · Maven · Node.js", ["reservation-api","agent-evaluation"]]
 ];
 
 function disclosure(title, body, open = false) {
@@ -28,11 +65,14 @@ function disclosure(title, body, open = false) {
 }
 const findProject = slug => projects.find(p => p.slug === slug);
 const related = slug => '<a class="textlink" href="#project/' + slug + '">' + findProject(slug).title + icon("ArrowUpRight") + '</a>';
-id("roles").innerHTML = roles.map(([company,role,date,place,story,slug],i)=>disclosure(
-  '<div><small>'+ date +'</small><h3>'+ company +'</h3><span>'+ role +'</span></div>',
-  '<small>'+place+'</small><p>'+story+'</p>'+(slug?related(slug):""), i===0)).join("");
-id("domains").innerHTML = domains.map(([symbol,area,intro,tech,work],i)=>disclosure(
-  '<h3>'+icon(symbol)+area+'</h3>', '<p>'+intro+'</p><p class="tools">'+tech+'</p>'+work.map(related).join(""), i===0)).join("");
+id("roles").innerHTML = roles.map((job,i)=>disclosure(
+  `<div><small>${job.dates}</small><h3>${job.company}</h3><span>${job.role}</span>
+  <p class="focus">${job.focus}</p></div>`,
+  `<small>${job.place}</small>${job.contributions.map(text=>"<p>"+text+"</p>").join("")}
+  <p class="tools">${job.stack}</p>${(job.work||[]).map(related).join("")}`,i===0)).join("");
+id("domains").innerHTML = domains.map(([symbol,area,intro,tech,work])=>disclosure(
+  '<div><h3>'+icon(symbol)+area+'</h3><p class="focus">'+tech+'</p></div>',
+  '<p>'+intro+'</p>'+work.map(related).join(""))).join("");
 id("education").innerHTML =
   disclosure("<h3>Education</h3>", "<strong>New York University</strong><p>MS in Computer Science · 2023 – 2025<br>Machine learning, computer vision, big data and machine listening.</p><strong>KL University</strong><p>BS in Computer Science & Engineering, Artificial Intelligence · 2018 – 2022</p>",true) +
   disclosure("<h3>Certifications</h3>", "<ul><li>IBM Data Science Specialization</li><li>Cisco CCNA Routing and Switching</li><li>Java / J2EE Developer · Wipro</li><li>Certified Software Programmer · Infosys</li><li>Certified System Administrator · ServiceNow</li><li>Introduction to AI · Simplilearn</li><li>Problem Solving (Basic) · HackerRank</li></ul>");
@@ -47,6 +87,7 @@ function card(p) {
     <div class="micro">${p.type}</div>
     <h3>${p.title}${icon("ArrowUpRight")}</h3>
     <p>${cardDescriptions[p.slug] || p.summary}</p>
+    <div class="card-tools">${p.stack.slice(0,3).join(" · ")}</div>
   </a>`;
 }
 id("featured").innerHTML = featured.map(slug => card(findProject(slug))).join("");
@@ -57,7 +98,7 @@ function filterLibrary(){
   const q = id("query").value.trim().toLowerCase();
   const results = Object.keys(catalog).map(findProject).filter(p=>
     (category==="All" || catalog[p.slug].includes(category)) &&
-    [p.title,p.summary,p.type,p.course,...p.stack,...catalog[p.slug]].join(" ").toLowerCase().includes(q));
+    [p.title,p.summary,p.type,p.course,...p.stack,...catalog[p.slug],p.built,cardDescriptions[p.slug]].join(" ").toLowerCase().includes(q));
   for(const button of id("filters").children) button.setAttribute("aria-pressed", button.textContent===category);
   id("count").textContent = results.length ? results.length + (results.length===1?" project":" projects") : "No matching projects.";
   id("all").innerHTML = results.map(card).join("") || '<button class="textlink" id="clear">Clear search and filters '+icon("RotateCcw")+'</button>';
@@ -149,6 +190,12 @@ function renderDetailList(title, items) {
   `;
 }
 
+function bars(title, rows, max) {
+  return '<div class="bars"><strong>'+title+'</strong>'+rows.map(([name,value,display])=>
+    '<div><span>'+name+'</span><i><b style="width:'+100*value/max+'%"></b></i><strong>'+display+'</strong></div>'
+  ).join("")+'</div>';
+}
+
 function projectView(p,back) {
   const link = publicLinks[p.slug];
   const lab = p.slug==="sound-scene-synthesis" ? "audio" : p.lab;
@@ -161,17 +208,23 @@ function projectView(p,back) {
     ${p.story.map(t=>'<p>'+t+'</p>').join("")}
     <div class="results">${p.metrics.map(m=>'<div><strong>'+m.value+'</strong>'+m.label+'</div>').join("")}</div>
     <div class="row">
-      ${lab?'<a class="textlink" href="#playground/'+lab+'">Explore simulation '+icon("ArrowUpRight")+'</a>':""}
-      ${p.slug==="agent-evaluation"?'<a class="textlink" href="#playground/evaluation">Compare models '+icon("ArrowUpRight")+'</a>':""}
-      ${link?'<a class="textlink" href="https://github.com/chhatrapathisivaji/'+link[1]+'" target="_blank" rel="noopener">'+link[0]+icon("ArrowUpRight")+'</a>':""}
+      ${lab?'<a class="textlink" href="#playground/'+lab+'">'+({evaluation:"Review a release",api:"Test a booking",prediction:"Compare forecasts",retrieval:"Search documents",audio:"Listen to samples"})[lab]+' '+icon("ArrowUpRight")+'</a>':""}
+      ${p.slug==="agent-evaluation"?'<a class="textlink" href="#playground/agent">Trace an agent '+icon("ArrowUpRight")+'</a>':""}
+      ${link?'<a class="textlink" href="'+link[1]+'" target="_blank" rel="noopener">'+link[0]+icon("ArrowUpRight")+'</a>':""}
     </div>
-    ${p.pipeline?`<section class="case-section"><h2>How it works</h2>
-      <div class="row steps" role="group" aria-label="System stages">${p.pipeline.map(([label],i)=>'<button class="chip">'+(i+1)+'. '+label+'</button>').join("")}</div>
+    ${p.slug==="agent-evaluation"?`<section class="case-section"><h2>Internal benchmark results</h2>
+      <div class="compare">
+        ${bars("Code test pass rate",[["Before",60,"~60%"],["After",85,"85%+"]],100)}
+        ${bars("Time per evaluation",[["Before",1.8,"1.8 s"],["After",1.1,"1.1 s"]],2)}
+      </div>
+      <p>At 500 runs, saving 0.7 seconds per evaluation removes about 350 seconds of aggregate execution time. Wall-clock savings depend on how many jobs run in parallel.</p></section>`:""}
+    ${p.pipeline?`<section class="case-section"><h2>${p.slug==="agent-evaluation"?"Evaluation pipeline":"System design"}</h2>
+      <div class="steps" role="group" aria-label="System stages">${p.pipeline.map(([label],i)=>'<button><small>0'+(i+1)+'</small>'+label+(i===p.pipeline.length-1?icon("Check"):icon("ArrowRight"))+'</button>').join("")}</div>
       <p role="status" id="step"></p></section>`:""}
     ${p.articleSections ? renderArticleSections(p.articleSections) : [
       renderDetailBlock("Problem",d.problem),renderDetailBlock("Dataset",d.dataset),
       renderDetailList("Approach",d.approach),renderDetailList("Results",d.results),
-      renderDetailBlock("My role",d.role),renderDetailList("Technical takeaways",d.takeaways)
+      renderDetailBlock("My role",d.role),renderDetailList("Engineering trade-offs",d.takeaways)
     ].join("")}
     <a class="textlink" href="#projects/all">All projects ${icon("ArrowRight")}</a>`;
   if(p.pipeline){
@@ -194,7 +247,7 @@ function navState(item){
     else a.removeAttribute("aria-current");
   }
 }
-const pageSections = ["projects","experience","playground","about","contact"];
+const pageSections = ["projects","experience","playground","skills","about","contact"];
 function scrollNav(){
   if(id("home").hidden) return;
   navState(pageSections.filter(key=>id(key).getBoundingClientRect().top<155).pop()||"top");
@@ -241,12 +294,13 @@ function route(event){
   if(project) projectView(project,fromLibrary?"#projects/all":"#projects");
   if(!project) id("detail").replaceChildren();
   if(project || library) navState("projects");
-  if(view==="playground" && slug) selectLab(slug);
+  if(view!=="playground") id("experiment").querySelector("audio")?.pause();
+  if(view==="playground") selectLab(slug || "evaluation");
   if(view==="community") id("community").querySelector("details").open=true;
   let target=project?id("detail"):library?id("library"):
     [...pageSections,"hero","education","community","skills","main"].includes(view)?id(view):id("top");
   if(view==="experience" && slug==="tiger-analytics"){
-    const index = roles.findIndex(([company,role])=>company==="Tiger Analytics" && role==="Data Analyst");
+    const index = roles.findIndex(({company,role})=>company==="Tiger Analytics" && role==="Data Analyst");
     const role = id("roles").children[index];
     if(role){
       role.open=true;
